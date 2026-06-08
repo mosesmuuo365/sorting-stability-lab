@@ -1,0 +1,180 @@
+================================================================================
+                 SORTING STABILITY LAB - REPORT (1-2 PAGES)
+================================================================================
+
+EXECUTIVE SUMMARY
+================================================================================
+
+This lab empirically demonstrates which sorting algorithms maintain stability 
+(preserving the relative order of equal elements) and which do not. Using 
+records with duplicate keys, we tested four fundamental sorting algorithms.
+
+FINDINGS:
+  • Bubble Sort: STABLE ✓
+  • Insertion Sort: STABLE ✓
+  • Selection Sort: UNSTABLE ✗
+  • Quick Sort: UNSTABLE ✗
+
+
+WHAT IS SORTING STABILITY?
+================================================================================
+
+A sorting algorithm is STABLE if it preserves the relative order of elements 
+with equal keys. 
+
+EXAMPLE:
+  Input:  [Key=3(id=0), Key=1(id=1), Key=3(id=2)]
+  
+  Stable:   [Key=1(id=1), Key=3(id=0), Key=3(id=2)] ✓
+            (id=0 appears before id=2 - order preserved)
+  
+  Unstable: [Key=1(id=1), Key=3(id=2), Key=3(id=0)] ✗
+            (id=0 appears after id=2 - order reversed)
+
+
+WHY STABILITY MATTERS
+================================================================================
+
+1. Multi-Field Sorting: When sorting by one field, stable sorts preserve the 
+   order from previous sorts. Example: Sort employees by department, then by 
+   salary within each department.
+
+2. Predictable Results: Stable sorts produce consistent output when duplicate 
+   keys exist, crucial for reproducible systems.
+
+3. Database Queries: Multi-column sorting in databases relies on stability 
+   for correct pagination and result ordering.
+
+4. GUI Applications: Maintaining insertion order for equal-priority items 
+   improves user experience.
+
+5. Cascading Sorts: Multiple sort operations preserve their intended ordering 
+   with stable algorithms.
+
+
+ALGORITHM ANALYSIS
+================================================================================
+
+STABLE ALGORITHMS:
+
+Bubble Sort (O(n²) time, O(1) space):
+  Compares adjacent elements and swaps only if strictly greater (never equal).
+  This preserves relative order of equal keys.
+  
+  Why stable: Equal elements never trigger swaps, so their order is preserved.
+
+Insertion Sort (O(n²) time, O(1) space):
+  Inserts elements by shifting larger ones right, never disrupting equal keys.
+  
+  Why stable: Shifting mechanism preserves relative order of equal elements.
+
+
+UNSTABLE ALGORITHMS:
+
+Selection Sort (O(n²) time, O(1) space):
+  Finds minimum and swaps with current position. Non-adjacent swaps can 
+  reorder equal keys.
+  
+  Why unstable: Swapping non-adjacent elements disrupts the order of equals.
+
+Quick Sort (O(n log n) time, O(log n) space):
+  Partitions array around pivot, moving elements across partition boundaries.
+  This reorders equal elements.
+  
+  Why unstable: Partitioning inherently moves equal elements to different 
+  sides, changing their relative order.
+
+
+EMPIRICAL TESTING
+================================================================================
+
+Test Data: Records with key values [3, 1, 3, 1, 2, 3, 1]
+  • Key=3 appears at positions: 0, 2, 5
+  • Key=1 appears at positions: 1, 3, 6
+
+Results Table:
+
+Algorithm      │ Sorted Correctly? │ Stable?  │ Reason
+───────────────┼──────────────────┼──────────┼──────────────────────────
+Bubble Sort    │ YES              │ YES ✓    │ Adjacent swaps only
+Selection Sort │ YES              │ NO ✗     │ Non-adjacent swaps reorder
+Insertion Sort │ YES              │ YES ✓    │ Shifting preserves order
+Quick Sort     │ YES              │ NO ✗     │ Partitioning reorders
+
+Verification Method: For each pair of records with equal keys in the sorted 
+output, we checked if their relative order matched the input. Bubble Sort and 
+Insertion Sort maintained relative order for all equal keys. Selection Sort 
+and Quick Sort reversed the order of some equal-key pairs.
+
+
+REAL-WORLD IMPLICATIONS
+================================================================================
+
+WHEN TO USE STABLE SORTS:
+  • Multi-key database queries
+  • Web search results with many tied scores
+  • Task managers with priority levels
+  • Report generation with multiple sort criteria
+  • Any application where secondary ordering matters
+
+WHEN UNSTABLE SORTS ARE ACCEPTABLE:
+  • Single-level sorts of unique values
+  • Performance-critical systems where O(n log n) is required
+  • Systems with no cascading sorts
+  • Applications where equal elements are truly interchangeable
+
+
+COMPARISON TABLE
+================================================================================
+
+Algorithm       │ Time      │ Space │ Stable? │ Best Used For
+────────────────┼───────────┼───────┼─────────┼──────────────────────
+Bubble Sort     │ O(n²)     │ O(1)  │ YES ✓   │ Small datasets, teaching
+Selection Sort  │ O(n²)     │ O(1)  │ NO ✗    │ Minimizing writes
+Insertion Sort  │ O(n²)     │ O(1)  │ YES ✓   │ Small/nearly sorted data
+Quick Sort      │ O(n log n)│ O(log n)│ NO ✗  │ General purpose, fast
+Merge Sort      │ O(n log n)│ O(n)  │ YES ✓   │ Stability + speed needed
+Heap Sort       │ O(n log n)│ O(1)  │ NO ✗    │ Worst-case guarantee
+
+
+CONCLUSION
+================================================================================
+
+Through empirical testing with sample data containing duplicate keys:
+
+1. Bubble Sort and Insertion Sort PRESERVE relative order of equal elements
+   (STABLE) because their comparison logic never disrupts equal keys.
+
+2. Selection Sort and Quick Sort REORDER equal elements (UNSTABLE) because
+   they perform non-adjacent swaps and partitioning operations.
+
+3. Stability is CRITICAL for applications with multi-key sorting or cascading
+   sort operations.
+
+4. Algorithm choice requires balancing:
+   - Stability needs vs. performance requirements
+   - Time complexity vs. space complexity
+   - Problem-specific constraints
+
+For applications requiring both stability and speed, Merge Sort (O(n log n),
+stable, O(n) space) is the optimal choice, though it uses more memory than
+in-place unstable algorithms.
+
+
+BUILD & TEST
+================================================================================
+
+To compile and run the empirical tests:
+
+  make clean && make && make run
+
+Or with g++:
+
+  g++ -std=c++17 -O2 -o sorting_test sorting.cpp test_sorting.cpp
+  ./sorting_test
+
+The program demonstrates each algorithm and displays stability results.
+
+================================================================================
+End of Report
+================================================================================
